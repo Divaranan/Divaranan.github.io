@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balachandren Divaranan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1013'/%3E%3Cpath d='M10 7h5a9 9 0 010 18h-5z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta name="description" content="Balachandren Divaranan is an AI engineer who builds IoT devices, Flutter apps and web apps. Explore his projects on a small 3D island.">
+<meta name="claude:search" content="Personal portfolio website of Balachandren Divaranan, an AI engineer and developer of IoT hardware, Flutter apps and web apps. It is a playable 3D low-poly island in black and white with red accents: scrolling drives a tuk-tuk past each project, and his portrait builds itself from pixels on the first screen. English, Tamil and Sinhala. Visitors drag cows over a virtual fence, add cars to an AI traffic junction, sign a document, check teams into a workshop, interrupt two talking AIs, trigger an elephant alarm and knock over skill blocks. Separate layouts for phone, tablet and PC.">
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url(hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* Theme: black and white with one red accent */
+:root{color-scheme:dark;--paper:#0e1013;--ink:#f5f6f7;--red:#ff6a5c;--sun:#d3231a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#e3e6e9;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anybody,system-ui,sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+p{margin:0;max-width:56ch}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}#app{position:relative;z-index:1}
+.skip{position:fixed;left:12px;top:-80px;z-index:9;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px}.skip:focus{top:12px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;border-radius:12px;box-shadow:0 5px 0 #0008;transition:transform .12s,box-shadow .12s}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0008}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #0008}
+.btn.play{background:#d3231a;color:#fff;box-shadow:0 5px 0 #7c120c}.btn.play:hover{box-shadow:0 7px 0 #7c120c}.btn.play:active{box-shadow:0 0 0 #7c120c}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;padding:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.live{font-weight:600;min-height:1.55em}.live:not(:empty)::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:9px}
+.wide{display:flex;white-space:nowrap}.wide i{font-style:normal;font-stretch:50%;opacity:0;transform:translateY(.4em);transition:font-stretch .7s cubic-bezier(.2,.9,.2,1),opacity .35s,transform .6s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*32ms)}.in .wide i{font-stretch:var(--w,100%);opacity:1;transform:none}.in .wide.live2 i{transition-delay:0s;transition-duration:.25s}
+.card{background:var(--paper);border-radius:22px;padding:30px;display:grid;gap:15px;justify-items:start;box-shadow:0 0 0 1px #3a3f47,0 14px 0 #00000038;opacity:0;transform:translateY(60px) rotate(-3deg);transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .35s}.in .card{opacity:1;transform:none}
+.sk{display:grid;gap:12px}.sk h3{font-size:20px;margin-bottom:3px}.also{font-size:16px}.mail{text-underline-offset:.18em;text-decoration-thickness:.07em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+/* PC: cards on the left, island on the right */
+.pc .top{position:fixed;inset:18px 32px auto;display:flex;justify-content:space-between;align-items:center;z-index:3}.pc .top>*{background:var(--paper);box-shadow:0 0 0 1px #3a3f47;border-radius:14px;padding:6px 20px;min-height:52px;display:flex;align-items:center}.pc .top a{text-decoration:none}.pc .top nav{padding:4px;gap:2px}.pc .top nav a{padding:9px 17px;border-radius:11px;font-weight:600}.pc .top nav a:hover{background:#2a2e35}.top nav a[aria-current]{background:var(--ink)!important;color:var(--paper)}
+.pc .panel{min-height:150vh;padding:0 48px;pointer-events:none}.pc .panel:last-child{min-height:100vh}.pc .in-box{position:sticky;top:0;height:100vh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-top:70px}.pc .card{width:min(38vw,540px);pointer-events:auto}.pc .panel .wide{font-size:clamp(36px,4.1vw,64px)}.pc .panel .wide.long{font-size:clamp(30px,3.1vw,48px)}
+.pc .home{--ink:#0e1013;--paper:#ffffff;--red:#d3231a;color:var(--ink)}.pc .home .in-box{justify-content:flex-start;padding-top:max(120px,15vh);gap:20px}.pc .home .wide{font-size:clamp(70px,9.2vw,150px)}.pc .home p{font-size:25px;line-height:1.35;max-width:24em;font-weight:600}.pc .home p+p{font-size:19px;font-weight:400}.pc .home .acts{pointer-events:auto;margin-top:4px}.pc .mail{font-size:clamp(24px,2.5vw,36px)}
+.job{font-size:26px;color:#d3231a;line-height:1.2}.pc .home p.job{font-size:34px;font-weight:800;margin-top:-6px}.pc .home p.quote{font-size:23px;font-weight:600}.card .job{color:var(--red)}.ph .card p.job{font-size:23px}.quote{font-weight:600}
+.wide.nl{white-space:normal;line-height:1.25;letter-spacing:0}.wide.nl i{font-stretch:100%!important}.pc .panel .wide.nl{font-size:42px}.tab .panel .wide.nl{font-size:46px}.ph .panel .wide.nl{font-size:30px}
+.lang{font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:#23272e;border:1px solid #4a505a;border-radius:11px;min-height:44px;padding:0 10px;max-width:150px;cursor:pointer}.lang option,.lang optgroup{color:#f5f6f7;background:#16191d}.pc .top nav .lang{margin-left:6px}.langbar{position:fixed;top:12px;left:12px;z-index:4}.langbar .lang{max-width:112px;background:#0e1013e6}.bar2{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px}
+html:lang(ta) h1,html:lang(ta) h2,html:lang(ta) h3,html:lang(si) h2,html:lang(si) h3{line-height:1.25}html:lang(ta) .dock a,html:lang(si) .dock a{padding:0 9px;font-size:14px}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .5s .3s,transform .6s .3s}.in .fade{opacity:1;transform:none}
+/* Tablet and phone share the deck; tablet swipes sideways, phone swipes up */
+.deck{position:fixed;inset:0;scrollbar-width:none;outline-offset:-4px}.deck .panel{display:flex;flex-direction:column;justify-content:flex-end}.dock{position:fixed;z-index:3;display:flex;background:var(--paper);border-radius:16px;padding:4px;left:50%;transform:translateX(-50%);bottom:14px;box-shadow:0 0 0 1px #3a3f47,0 6px 0 #00000038}.dock a{min-height:46px;display:flex;align-items:center;padding:0 17px;text-decoration:none;border-radius:13px;font-weight:600;font-size:16px}.dock a[aria-current]{background:var(--ink);color:var(--paper)}
+.tab .deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}.tab .panel{flex:0 0 100%;scroll-snap-align:start;height:100%;padding:20px 28px 92px}.tab .card{width:100%;max-width:760px;margin:auto;margin-bottom:0;max-height:54vh;overflow-y:auto}.tab .wide{font-size:clamp(44px,8vw,76px)}.tab .sk{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tab .sk p{font-size:16px}.tab .mail{font-size:clamp(26px,4.6vw,40px)}
+.ph .deck{overflow-y:auto;scroll-snap-type:y mandatory}.ph .panel{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 12px 84px}.ph .card{width:100%;padding:18px 18px 20px;gap:10px;border-radius:20px;max-height:56vh;overflow-y:auto}.ph .card p{line-height:1.4;font-size:16px}.ph .panel .wide{font-size:11.6vw}.tab .wide.long{font-size:clamp(38px,6.4vw,62px)}.ph .panel .wide.long{font-size:8.4vw}.ph .sheet h1.long{font-size:8.6vw}.pc .sheet h1.long{font-size:4.3vw}.ph .home .wide{font-size:13.6vw}.ph .sk{gap:8px}.ph .sk h3{font-size:17px}.ph .also{display:none}.ph .mail{font-size:6.3vw}.ph .dock{bottom:12px;left:12px;right:12px;transform:none;justify-content:space-between}.ph .dock a{padding:0 14px;font-size:15px}
+/* Project page */
+.sheet{background:var(--paper);display:grid;gap:18px;justify-items:start;align-content:start}.sheet h1{font-size:clamp(46px,6vw,88px)}.sheet h2{font-size:27px;margin-top:16px}.sheet .lead{font-size:20px}.sheet ol{padding:0;margin:0;list-style:none;display:grid;gap:14px}.sheet li{padding-left:18px;border-left:5px solid var(--sun)}.sheet img{width:100%;height:auto;display:block;border-radius:12px}.next{text-decoration:none;margin-top:24px;padding-top:20px;border-top:3px solid var(--ink);width:100%}.next h3{font-size:clamp(32px,4vw,52px);margin-top:4px}.next:hover h3{color:var(--red)}
+.pc .sheet{width:46vw;min-height:100vh;padding:34px 48px 80px}.tab .sheet,.ph .sheet{margin-top:52vh;border-radius:26px 26px 0 0;padding:28px 36px 70px;min-height:60vh}.ph .sheet{padding:22px 20px 60px}.ph .sheet h1{font-size:13vw}
+.nogl{background:linear-gradient(#a7aeb6,#f4f6f7) fixed}
+</style>
+<a class="skip" href="#work">Skip to work</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="app"></div>
+<script src="photos.js"></script>
+<script src="lang.js"></script>
+<script type="module">
+import {createWorld} from './world.js';
+/* ===== CONTENT: edit text and projects here ===== */
+const ME={first:'Divaranan',name:'Balachandren Divaranan',mail:'divaranan.a@gmail.com',git:'https://github.com/Divaranan',li:'https://www.linkedin.com/in/divaranan-balachandran-80a81141a',
+ job:'AI Engineer',quote:'I teach machines to see, listen and help people.',intro:'HNDIT student from Trincomalee, Sri Lanka, looking for an internship in AI, software, web or app development.'};
+const WORK=[
+{id:'smartherd',n:'SmartHerd',hint:'Pull a cow over the fence, or move the fence posts.',go:'Send a cow out',sum:'A GPS collar that buzzes when an animal crosses a fence you drew on your phone.',
+ role:'My final year project.',body:'The farmer draws a boundary on a map in the ZoneLock app. The collar keeps that fence in its own memory, so it still sounds the buzzer when the phone is out of reach.',
+ how:['The collar reads its position from a NEO-6M GPS module and smooths it with a Kalman filter.','An MPU6050 motion sensor sorts movement into six states: resting, walking, grazing, panic, distress and immobile.','The Flutter app connects straight to the collar over Wi-Fi, shows it live on OpenStreetMap and sends the fence back.'],
+ tech:'ESP8266, Arduino C++, NEO-6M GPS, MPU6050, Flutter, Dart, OpenStreetMap',url:'https://github.com/Divaranan/Virtual-Fence-Monitoring-System'},
+{id:'ai-traffic',n:'AI Traffic',hint:'Tap a road to send more cars.',go:'Add traffic',sum:'A junction where a phone camera counts the cars and the lights follow.',
+ role:'Quantum+ IoT kit project, built as a working model.',body:'A model four-way junction with toy cars and vans. A phone camera looks down at the road, Gemini counts the vehicles, and an ESP32 controls the traffic lights.',
+ how:['The phone camera takes a picture of the junction.','Gemini counts the cars and vans on each road, with no training photos needed.','The ESP32 receives the count and switches the lights.'],
+ tech:'ESP32, Arduino C++, Gemini, phone camera'},
+{id:'signora',n:'Signora',hint:'Tap the page and the pen will sign.',go:'Sign it',sum:'Send a PDF, collect signatures from several people, and keep a full record.',
+ role:'Team of four. I built the PDF viewer, the signature placement and the signing pages, and joined the parts together.',body:'A web app for signing documents online. The owner uploads a PDF, places signature boxes and invites each signer by email. Signers open a private link, so they do not need an account.',
+ how:['The owner uploads a PDF and marks where each person must sign.','Each signer gets an email with their own link and signs on a signature pad.','When everyone has signed, the app makes the final PDF, a completion certificate and an audit timeline.'],
+ tech:'Next.js, React, TypeScript, Go, PostgreSQL, JWT, pdf-lib',url:'https://github.com/Rumeasiyan/Signora'},
+{id:'ai-workshop-hub',n:'AI Workshop Hub',hint:'Tap the gate to scan in a team.',go:'Check in a team',sum:'The check-in, help and admin system for a two-day AI workshop.',
+ role:'Made for our team\'s AI workshop in December 2026.',body:'Every team gets its own QR code at the registration desk. Scanning it opens a team page with daily check-in, WiFi, meals, accommodation, feedback and an SOS button.',
+ how:['The desk registers a team as individual, school, open or government, and prints its QR code.','An SOS rings one volunteer on duty. If nobody answers in time, it moves to another volunteer.','The admin page shows teams, attendance, feedback, tickets and live SOS alerts.'],
+ tech:'Go, PostgreSQL, JavaScript, HTML and CSS, QR codes',url:'https://github.com/Divaranan/AI-Workshop-Hub'},
+{id:'voiceduo',n:'VoiceDuo',hint:'Interrupt them with a question.',go:'Ask a question',sum:'Two AIs on two devices hold a live conversation and stop to answer you.',
+ role:'Team project.',body:'One AI speaks from a laptop and the other from a phone. They discuss a topic in turns, in English, Tamil or Tanglish. When someone in the audience asks a question aloud, they answer it and carry on.',
+ how:['The phone joins the laptop\'s room by scanning a QR code.','A server passes the turn from one AI to the other, so they never talk over each other.','Speech recognition hears the audience, and echo prevention stops the AIs from hearing themselves.'],
+ tech:'React, Vite, Node.js, Express, Socket.IO, Groq, Web Speech API',url:'https://github.com/VenySync/VoiceDue'},
+{id:'elephant-alert',n:'Elephant Alert',hint:'Pull the elephant towards the post.',go:'Send an elephant',sum:'A post that spots an elephant near a village and sounds the alarm.',
+ role:'Quantum+ IoT kit project. I also published build guides for students.',body:'An early-warning post for villages. A motion sensor wakes the camera, AI decides whether it sees an elephant, a person or nothing, and the post warns the village.',
+ how:['A PIR sensor feels movement and the ESP32 tells the tablet over Bluetooth.','The tablet camera takes a photo and Gemini decides what is in it.','For an elephant, the lights flash red and a siren sounds for 15 seconds. For a person, there is only a short amber blink.'],
+ tech:'ESP32, Arduino C++, PIR sensor, LED strip, Bluetooth LE, Gemini',url:'https://github.com/Divaranan/Elephant-Alert-Post'}];
+const SK=[['On the board','Arduino, C++, ESP8266, ESP32, GPS and motion sensors'],['On the phone','Flutter, Dart and OpenStreetMap'],['On the web','JavaScript, React, Next.js, Node.js, Go, Python, Django, PHP, MySQL and PostgreSQL']];
+const ALSO='Also Java, C#, Unity, Figma and Git. Higher National Diploma in IT at SLIATE Trincomalee. Student representative. Speaks Tamil, English and Sinhala.';
+
+const BLOCKS=['Flutter','Dart','React','Next.js','Django','Python','JavaScript','PHP','MySQL','Go','Node.js','C++','Arduino','ESP32','Java'];
+
+/* ===== Page pieces ===== */
+const app=document.getElementById('app'),$=(q,r=app)=>r.querySelector(q),$$=(q,r=app)=>[...r.querySelectorAll(q)],calmQ=matchMedia('(prefers-reduced-motion: reduce)'),calm=()=>calmQ.matches;
+const esc=s=>s.replace(/&/g,'&amp;');
+/* ----- languages: Tamil and Sinhala are in lang.js, the rest go through Google Translate ----- */
+const SITE='https://divaranan.github.io/',OWN=[['en','English'],['ta','தமிழ்'],['si','සිංහල']],proxied=location.hostname.endsWith('translate.goog');
+let lang='en';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'en'}catch{}if(proxied||!OWN.some(o=>o[0]==lang))lang='en';
+const tr=s=>{if(lang=='en'||!s)return s;const w=WORDS[s];return w?w[lang=='ta'?0:1]:s};
+const say=s=>{if(!s||lang=='en')return s;const m=s.match(/^(\d+)(?= )/)||s.match(/\b(?:Cow|road|Road|Signer|Team) (\d+|[AB])\b/);if(!m)return tr(s);const i=s.indexOf(m[1],m.index?m.index+m[0].length-m[1].length:m[0].length-m[1].length);return tr(s.slice(0,i)+'#'+s.slice(i+m[1].length)).replace('#',m[1])};
+const picker=()=>`<select class="lang" data-lang translate="no" aria-label="${tr('Language')}">${OWN.map(o=>`<option value="${o[0]}"${o[0]==lang&&!proxied?' selected':''}>${o[1]}</option>`).join('')}${proxied?'<option selected disabled>Google Translate</option>':''}<optgroup label="Google Translate">${GOOGLE.map(o=>`<option value="g:${o[0]}">${o[1]}</option>`).join('')}</optgroup></select>`;
+/* words(): a heading that may be translated. wide(): a name that never is. */
+const words=(s,tag)=>lang=='en'&&!proxied?wide(s,tag):`<${tag||'h2'} class="wide nl"><i style="--i:0">${tr(s)}</i></${tag||'h2'}>`;
+const wide=(s,tag='h2')=>`<${tag} class="wide${s.length>12?' long':''}" translate="no" aria-label="${esc(s)}"${tag=='h1'?' tabindex="-1"':''}>${[...s].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c==' '?'&nbsp;':esc(c)}</i>`).join('')}</${tag}>`;
+const ids=['home',...WORK.map(w=>w.id+'-card'),'skills','contact'];
+const live='<p class="live" aria-live="polite"></p>';
+const panels=m=>{const hello=`${wide(ME.first,'h1')}<p class="job big fade">${tr(ME.job)}</p><p class="quote fade">“${tr(ME.quote)}”</p><p class="fade">${tr(ME.intro)}</p><div class="acts fade"><a class="btn" href="#work">${tr('See my work')}</a><a class="txt" href="#contact">${tr('Contact me')}</a></div>`;
+ const P=[m=='pc'?hello:`<div class="card">${hello}</div>`,
+ ...WORK.map((w,i)=>`<div class="card">${wide(w.n)}<p>${tr(w.sum)}</p><p><b>${tr('Try it:')}</b> ${tr(w.hint)}</p>${live}<div class="acts"><button class="btn play" data-do="${i+1}">${tr(w.go)}</button><a class="btn" href="#${w.id}">${tr('Open project')}</a>${i==0||i==5?`<button class="txt" data-sound aria-pressed="false">${tr('Sound: off')}</button>`:''}</div></div>`),
+ `<div class="card">${words('Skills')}<div class="sk">${SK.map(s=>`<div><h3>${tr(s[0])}</h3><p>${tr(s[1])}</p></div>`).join('')}</div><p class="also">${tr(ALSO)}</p><button class="btn play" data-do="7">${tr('Knock the blocks')}</button></div>`,
+ `<div class="card">${words('Say hello')}<p>${tr('Have an internship or a project? Write to me.')}</p><a class="big mail" href="mailto:${ME.mail}">${ME.mail}</a><div class="acts"><button class="btn" data-copy>${tr('Copy email')}</button><a class="txt" href="${ME.git}">GitHub</a><a class="txt" href="${ME.li}">LinkedIn</a></div></div>`];
+ return P.map((h,i)=>`<section class="panel${i?'':' home'}" id="${ids[i]}"><div class="in-box">${h}</div></section>`).join('')};
+const links=[['home','Home',0],['work','Work',1],['skills','Skills',7],['contact','Contact',8]],nav=()=>links.map(l=>`<a href="#${l[0]}" data-to="${l[2]}">${tr(l[1])}</a>`).join('');
+const HOME=m=>m=='pc'?`<header class="top"><a class="big" href="#home">${ME.name}</a><nav aria-label="Main">${nav()}${picker()}</nav></header><main>${panels(m)}</main>`:`<main class="deck" tabindex="0" aria-label="Portfolio">${panels(m)}</main><nav class="dock" aria-label="Main">${nav()}</nav><div class="langbar">${picker()}</div>`;
+const PAGE=w=>{const i=WORK.indexOf(w),nx=WORK[(i+1)%WORK.length];return`<main class="sheet in"><div class="bar2"><a class="txt" href="#work">${tr('Back to the island')}</a>${picker()}</div>${wide(w.n,'h1')}<p class="lead">${tr(w.body)}</p>${w.role?`<p><b>${tr(w.role)}</b></p>`:''}${live}<div class="acts"><button class="btn play" data-do="${i+1}">${tr(w.go)}</button>${w.url?`<a class="btn" href="${w.url}">${tr('Code on GitHub')}</a>`:''}</div><h2>${tr('How it works')}</h2><ol>${w.how.map(h=>`<li>${tr(h)}</li>`).join('')}</ol><h2>${tr('Built with')}</h2><p><b>${w.tech}</b></p>${(w.shots||[]).map(s=>`<img src="${s[0]}" alt="${s[1]}" loading="lazy" width="1516" height="814">`).join('')}<a class="next" href="#${nx.id}">${tr('Next project')}<h3 translate="no">${esc(nx.n)}</h3></a></main>`};
+
+/* ===== World ===== */
+let world=null,lastSay='';try{world=createWorld(document.getElementById('gl'),{calm,photo:PHOTO_ME,skills:BLOCKS,onStatus:s=>{lastSay=s;$$('.panel.in .live,.sheet .live').forEach(e=>e.textContent=say(s))}})}catch(e){console.warn('3D is not available',e);document.body.classList.add('nogl')}
+document.fonts?.load('800 40px Anybody').then(()=>{world?.refresh();measure()}).catch(()=>{});
+
+/* ===== Layout and routing: phone, tablet and PC each get their own page ===== */
+const small=matchMedia('(max-width:679px)'),mid=matchMedia('(min-width:680px) and (max-width:1099px)');
+let mode='',view='',f=0,anchors=[],pan=[],W=1,H=1,mouse=false,mx=0,my=0;
+const deck=()=>$('.deck'),measure=()=>{pan=$$('.panel');anchors=pan.map(p=>mode=='tab'?p.offsetLeft:p.offsetTop)};
+function size(){W=innerWidth;H=innerHeight;world?.size(W,H,mode!='pc');measure()}
+/* free area for the island: centre x, centre y, width, height */
+const L=i=>{const det=view!='home',s=det?scrollY/H:0;if(mode=='pc')return i==0&&!det?[.5,.72,1.05,1.05]:[.71,.53,.55,.86];return i==0&&!det?[.5,mode=='tab'?.47:.43,1.3,.5]:[.5,(det?.29:.27)-s,1.0,.5]};
+L.face=i=>{if(view!='home')return null;const s=Math.min(H*.88,W*.54);if(mode=='pc')return[W*.73,H-s*.5+4,s];const q=Math.min(H*.46,W*.92);return[W/2,q*.52+(mode=='tab'?6:2),q]};
+function go(){const m=small.matches?'ph':mid.matches?'tab':'pc',id=location.hash.slice(1),w=WORK.find(x=>x.id==id),v=w?w.id:'home',first=!mode;
+ if(v!=view||m!=mode){const from=WORK.findIndex(x=>x.id==view),keep=m!=mode&&!first&&v==view?Math.round(f):-1;view=v;mode=m;app.className=m;app.innerHTML=w?PAGE(w):HOME(m);size();
+  if(w){scrollTo(0,0);if(first)f=WORK.indexOf(w)+1;else $('h1').focus({preventScroll:true})}else{watch();if(keep>=0)jump(keep,1);else if(!id||id=='work'&&from>=0){jump(from>=0?from+1:0,1);return}}
+  if(keep>=0)return}
+ if(!w&&id){const l=links.find(x=>x[0]==id);if(l)jump(l[2],first)}}
+function jump(i,now){const o={behavior:now||calm()?'instant':'smooth'};if(mode=='pc')scrollTo({top:anchors[i],...o});else deck()?.scrollTo(mode=='tab'?{left:anchors[i],...o}:{top:anchors[i],...o})}
+let eye;function watch(){eye?.disconnect();eye=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:mode=='pc'?.45:.6});pan.forEach(p=>eye.observe(p))}
+app.addEventListener('click',async e=>{const a=e.target.closest('a[href^="#"]'),c=e.target.closest('[data-copy]'),d=e.target.closest('[data-do]'),s=e.target.closest('[data-sound]');
+ if(d)return world?.act(+d.dataset.do);
+ if(s){const on=s.getAttribute('aria-pressed')!='true';s.setAttribute('aria-pressed',on);s.textContent=tr('Sound: '+(on?'on':'off'));return world?.sound(on)}
+ if(c){try{await navigator.clipboard.writeText(ME.mail);c.textContent=tr('Email copied')}catch{c.textContent=tr('Select the address above')}setTimeout(()=>c.textContent=tr('Copy email'),2000);return}
+ if(a&&a.hash==location.hash){e.preventDefault();go()}});
+/* changing the language keeps your place */
+app.addEventListener('change',e=>{const s=e.target.closest('[data-lang]');if(!s)return;const v=s.value,live=/github\.io$/.test(location.hostname);
+ if(v.startsWith('g:')){const u='https://translate.google.com/translate?sl=en&tl='+v.slice(2)+'&u='+encodeURIComponent(live?location.origin+location.pathname:SITE);s.value=lang;if(live)location.href=u;else if(proxied)top.location.href=u;else open(u,'_blank','noopener');return}
+ if(proxied){location.href=SITE+'?lang='+v;return}
+ lang=v;try{localStorage.setItem('lang',v)}catch{}document.documentElement.lang=v;const at=Math.round(f),y=scrollY,w=WORK.find(x=>x.id==view);app.innerHTML=w?PAGE(w):HOME(mode);size();if(w)scrollTo(0,y);else{watch();jump(at,1)}$('[data-lang]').focus({preventScroll:true});$$('.live').forEach(e=>e.textContent=say(lastSay))});
+document.documentElement.lang=lang;
+/* playing with the island: mouse and touch */
+const free=e=>!e.target.closest?.('.card,.sheet,a,button,nav,select');
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;mouse=e.pointerType=='mouse';world?.move(mx,my)});
+addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button==0&&world&&free(e)){if(world.down(e.clientX,e.clientY))e.preventDefault()}});
+addEventListener('touchstart',e=>{if(!world||!free(e)||e.touches.length>1)return;const t=e.touches[0];world.move(t.clientX,t.clientY);if(world.down(t.clientX,t.clientY)=='drag')e.preventDefault()},{passive:false});
+addEventListener('touchmove',e=>{const t=e.touches[0];world?.move(t.clientX,t.clientY)},{passive:true});
+for(const n of['pointerup','touchend','touchcancel','blur'])addEventListener(n,()=>world?.up());document.documentElement.addEventListener('pointerleave',()=>mouse=false);
+addEventListener('keydown',e=>{if(mode=='tab'&&view=='home'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();jump(Math.max(0,Math.min(8,Math.round(f)+(e.key=='ArrowRight'?1:-1))))}});
+addEventListener('hashchange',go);small.addEventListener('change',go);mid.addEventListener('change',go);addEventListener('resize',size);
+
+/* ===== Frame ===== */
+let n=0,cur=-1;
+function frame(ms){requestAnimationFrame(frame);if(document.hidden)return;const det=WORK.findIndex(w=>w.id==view);let goal=0;
+ if(det>=0)goal=det+1;else{const s=mode=='pc'?scrollY:mode=='tab'?deck().scrollLeft:deck().scrollTop;for(let i=0;i<anchors.length-1;i++)if(s>=anchors[i]){let x=Math.min(1,(s-anchors[i])/(anchors[i+1]-anchors[i]||1));goal=i+(mode=='pc'?Math.max(0,Math.min(1,(x-.25)/.75)):x)}}
+ f+=(goal-f)*(calm()?1:.11);if(Math.abs(goal-f)<.0006)f=goal;if(calm())f=Math.round(f);
+ const h=Math.round(f);if(h!=cur){cur=h}$$('[data-to]').forEach(l=>{const q=+l.dataset.to,on=q==1?h>0&&h<7:q==h;if(on!=l.hasAttribute('aria-current'))on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});
+ L.mouse=mouse;world?.draw(ms,f,L);
+ if(mode=='pc'&&mouse&&++n%4==0){document.body.style.cursor=world?.hover(mx,my)?'grab':'';if(!calm()){const t=$('.panel.in .wide');if(t){t.classList.add('live2');const r=t.getBoundingClientRect(),yd=Math.max(0,Math.abs(my-r.top-r.height/2)-r.height/2);[...t.children].forEach(c=>{const q=c.getBoundingClientRect(),d=Math.hypot(mx-q.left-q.width/2,yd*1.5);c.style.setProperty('--w',Math.round(100+35*Math.max(0,1-d/200))+'%')})}}}
+}
+history.scrollRestoration='manual';go();requestAnimationFrame(frame);
+</script></body></html>
